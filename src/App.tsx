@@ -1,5 +1,18 @@
-import { cars, type CarStatus } from "./data/cars";
+import { useState } from "react";
+import CategoryButton from "./components/CategoryButton";
+import SortSelect, { type SortKey } from "./components/SortSelect";
+import { cars, type Car, type CarStatus } from "./data/cars";
 import "./App.css";
+
+const brands = [...new Set(cars.map((car) => car.brand))];
+
+const sorters: Record<SortKey, ((a: Car, b: Car) => number) | null> = {
+  default: null,
+  "price-desc": (a, b) => b.price - a.price,
+  "price-asc": (a, b) => a.price - b.price,
+  "year-desc": (a, b) => b.year - a.year,
+  "year-asc": (a, b) => a.year - b.year,
+};
 
 const statusLabel: Record<CarStatus, string> = {
   available: "В наличии",
@@ -16,6 +29,13 @@ const priceFormat = new Intl.NumberFormat("ru-RU", {
 const numberFormat = new Intl.NumberFormat("ru-RU");
 
 export default function App() {
+  const [brand, setBrand] = useState<string | null>(null);
+  const [sort, setSort] = useState<SortKey>("default");
+
+  const filtered = brand ? cars.filter((car) => car.brand === brand) : cars;
+  const compare = sorters[sort];
+  const visibleCars = compare ? [...filtered].sort(compare) : filtered;
+
   return (
     <>
       <header className="header">
@@ -25,8 +45,28 @@ export default function App() {
       </header>
 
       <main className="catalog">
+        <div className="filters" role="group" aria-label="Марка">
+          <CategoryButton
+            label="Все"
+            active={brand === null}
+            onClick={() => setBrand(null)}
+          />
+          {brands.map((b) => (
+            <CategoryButton
+              key={b}
+              label={b}
+              active={brand === b}
+              onClick={() => setBrand(b)}
+            />
+          ))}
+        </div>
+
+        <div className="sort">
+          <SortSelect value={sort} onChange={setSort} />
+        </div>
+
         <ul className="grid">
-          {cars.map((car) => (
+          {visibleCars.map((car) => (
             <li key={car.id}>
               <article className={`card card--${car.status}`}>
                 <div className="card__photo">
