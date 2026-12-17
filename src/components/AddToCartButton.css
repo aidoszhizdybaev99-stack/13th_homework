@@ -1,0 +1,30 @@
+.add-btn {
+  width: 100%;
+  min-height: 48px; /* удобная зона нажатия на телефоне */
+  margin-top: 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 650;
+  color: #1a1306;
+  background: var(--accent);
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+
+.add-btn:hover {
+  filter: brightness(1.08);
+}
+
+.add-btn:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.add-btn--in {
+  color: var(--accent);
+  background: transparent;
+}

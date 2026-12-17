@@ -1,10 +1,17 @@
 import { useState } from "react";
+import AddToCartButton from "./components/AddToCartButton";
+import CartButton from "./components/CartButton";
+import CartDrawer from "./components/CartDrawer";
 import CategoryButton from "./components/CategoryButton";
+import Hero from "./components/Hero";
 import SortSelect, { type SortKey } from "./components/SortSelect";
 import { cars, type Car, type CarStatus } from "./data/cars";
+import { useCart } from "./hooks/useCart";
+import { numberFormat, priceFormat } from "./lib/format";
 import "./App.css";
 
 const brands = [...new Set(cars.map((car) => car.brand))];
+const availableIds = cars.filter((c) => c.status === "available").map((c) => c.id);
 
 const sorters: Record<SortKey, ((a: Car, b: Car) => number) | null> = {
   default: null,
@@ -20,29 +27,29 @@ const statusLabel: Record<CarStatus, string> = {
   sold: "Продан",
 };
 
-const priceFormat = new Intl.NumberFormat("ru-RU", {
-  style: "currency",
-  currency: "USD",
-  maximumFractionDigits: 0,
-});
-
-const numberFormat = new Intl.NumberFormat("ru-RU");
-
 export default function App() {
   const [brand, setBrand] = useState<string | null>(null);
   const [sort, setSort] = useState<SortKey>("default");
+  const [cartOpen, setCartOpen] = useState(false);
+  const cart = useCart(availableIds);
 
   const filtered = brand ? cars.filter((car) => car.brand === brand) : cars;
   const compare = sorters[sort];
   const visibleCars = compare ? [...filtered].sort(compare) : filtered;
+  const cartCars = cars.filter((car) => cart.ids.includes(car.id));
 
   return (
     <>
       <header className="header">
-        <h1 className="logo">
-          Rare<span>.</span>Garage
-        </h1>
+        <div className="header__inner">
+          <h1 className="logo">
+            Rare<span>.</span>Garage
+          </h1>
+          <CartButton count={cartCars.length} onClick={() => setCartOpen(true)} />
+        </div>
       </header>
+
+      <Hero />
 
       <main className="catalog">
         <div className="filters" role="group" aria-label="Марка">
@@ -92,6 +99,14 @@ export default function App() {
                   {car.year} · {numberFormat.format(car.mileageKm)} км ·{" "}
                   {car.powerHp} л.с.
                 </p>
+
+                {car.status === "available" && (
+                  <AddToCartButton
+                    inCart={cart.ids.includes(car.id)}
+                    onAdd={() => cart.add(car.id)}
+                    onOpenCart={() => setCartOpen(true)}
+                  />
+                )}
               </article>
             </li>
           ))}
@@ -112,6 +127,14 @@ export default function App() {
           ))}
         </p>
       </footer>
+
+      <CartDrawer
+        open={cartOpen}
+        items={cartCars}
+        onClose={() => setCartOpen(false)}
+        onRemove={cart.remove}
+        onCheckout={cart.clear}
+      />
     </>
   );
 }
