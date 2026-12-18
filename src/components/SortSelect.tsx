@@ -1,6 +1,5 @@
+import type { SortKey } from "../types";
 import "./SortSelect.css";
-
-export type SortKey = "default" | "price-desc" | "price-asc" | "year-desc" | "year-asc";
 
 export const sortOptions: { value: SortKey; label: string }[] = [
   { value: "default", label: "По умолчанию" },

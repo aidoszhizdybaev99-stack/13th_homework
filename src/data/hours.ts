@@ -1,10 +1,4 @@
-export interface DaySchedule {
-  /** Номер дня как в Date.getDay(): 0 — воскресенье */
-  jsDay: number;
-  label: string;
-  /** null — выходной */
-  hours: string | null;
-}
+import type { DaySchedule } from "../types";
 
 // Демо-данные: замените на реальный график работы.
 export const schedule: DaySchedule[] = [

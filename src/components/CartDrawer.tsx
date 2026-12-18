@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import type { Car } from "../data/cars";
 import { priceFormat } from "../lib/format";
+import type { Car } from "../types";
 import "./CartDrawer.css";
 
 interface CartDrawerProps {

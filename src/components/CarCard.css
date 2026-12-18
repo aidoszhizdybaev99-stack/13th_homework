@@ -1,0 +1,67 @@
+.card__photo {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--line);
+}
+
+.card__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card--sold .card__photo img {
+  filter: grayscale(1);
+  opacity: 0.75;
+}
+
+.badge {
+  position: absolute;
+  left: 0.75rem;
+  top: 0.75rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  background: rgba(0, 0, 0, 0.65);
+  color: var(--ok);
+}
+
+.badge--reserved {
+  color: var(--warn);
+}
+
+.badge--sold {
+  color: var(--bad);
+}
+
+.card__info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-top: 1rem;
+}
+
+.card__title {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.card__price {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.card__meta {
+  margin: 0.4rem 0 0;
+  font-size: 1.05rem;
+  color: var(--muted);
+}

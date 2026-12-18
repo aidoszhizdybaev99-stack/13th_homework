@@ -1,20 +1,4 @@
-export type CarStatus = "available" | "reserved" | "sold";
-
-export interface Car {
-  id: number;
-  brand: string;
-  model: string;
-  year: number;
-  price: number; // USD
-  mileageKm: number;
-  powerHp: number;
-  status: CarStatus;
-  photo: string;
-  photoAlt: string;
-  photoAuthor: string;
-  photoLicense: string;
-  photoUrl: string; // страница файла на Wikimedia Commons
-}
+import type { Car } from "../types";
 
 const commons = (file: string) =>
   `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file.replace(/ /g, "_"))}`;

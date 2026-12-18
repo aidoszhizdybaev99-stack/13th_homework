@@ -1,11 +1,11 @@
 import { useState } from "react";
 import CartDrawer from "./components/CartDrawer";
+import CatalogPage from "./components/CatalogPage";
 import Header from "./components/Header";
+import HoursPage from "./components/HoursPage";
 import { cars } from "./data/cars";
 import { useCart } from "./hooks/useCart";
 import { usePath } from "./lib/router";
-import CatalogPage from "./pages/CatalogPage";
-import HoursPage from "./pages/HoursPage";
 import "./App.css";
 
 const availableIds = cars.filter((c) => c.status === "available").map((c) => c.id);
