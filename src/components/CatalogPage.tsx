@@ -1,14 +1,23 @@
 import { useState } from "react";
 import { cars } from "../data/cars";
 import type { Car, SortKey } from "../types";
-import CarCard from "./CarCard";
+import CarGrid from "./CarGrid";
 import CategoryButton from "./CategoryButton";
 import Footer from "./Footer";
 import Hero from "./Hero";
+import Section from "./Section";
 import SortSelect from "./SortSelect";
 import "./CatalogPage.css";
 
 const brands = [...new Set(cars.map((car) => car.brand))];
+
+/** Порог раздела «Дороже …», USD */
+const EXPENSIVE_FROM = 500_000;
+
+const newCars = cars.filter((car) => car.isNew);
+const expensiveCars = cars
+  .filter((car) => car.price > EXPENSIVE_FROM)
+  .sort((a, b) => b.price - a.price);
 
 const sorters: Record<SortKey, ((a: Car, b: Car) => number) | null> = {
   default: null,
@@ -36,44 +45,44 @@ export default function CatalogPage({
   const compare = sorters[sort];
   const visibleCars = compare ? [...filtered].sort(compare) : filtered;
 
+  const grid = { cartIds, onAdd, onOpenCart };
+
   return (
     <>
       <Hero />
 
       <main className="catalog">
-        <div className="filters" role="group" aria-label="Марка">
-          <CategoryButton
-            label="Все"
-            active={brand === null}
-            onClick={() => setBrand(null)}
-          />
-          {brands.map((b) => (
+        <Section title="Новинки">
+          <CarGrid cars={newCars} eagerFirst {...grid} />
+        </Section>
+
+        <Section title="Все машины">
+          <div className="filters" role="group" aria-label="Марка">
             <CategoryButton
-              key={b}
-              label={b}
-              active={brand === b}
-              onClick={() => setBrand(b)}
+              label="Все"
+              active={brand === null}
+              onClick={() => setBrand(null)}
             />
-          ))}
-        </div>
-
-        <div className="sort">
-          <SortSelect value={sort} onChange={setSort} />
-        </div>
-
-        <ul className="grid">
-          {visibleCars.map((car, i) => (
-            <li key={car.id}>
-              <CarCard
-                car={car}
-                inCart={cartIds.includes(car.id)}
-                eager={i === 0}
-                onAdd={() => onAdd(car.id)}
-                onOpenCart={onOpenCart}
+            {brands.map((b) => (
+              <CategoryButton
+                key={b}
+                label={b}
+                active={brand === b}
+                onClick={() => setBrand(b)}
               />
-            </li>
-          ))}
-        </ul>
+            ))}
+          </div>
+
+          <div className="sort">
+            <SortSelect value={sort} onChange={setSort} />
+          </div>
+
+          <CarGrid cars={visibleCars} {...grid} />
+        </Section>
+
+        <Section title={`Дороже ${EXPENSIVE_FROM / 1000} тыс. $`}>
+          <CarGrid cars={expensiveCars} {...grid} />
+        </Section>
       </main>
 
       <Footer />

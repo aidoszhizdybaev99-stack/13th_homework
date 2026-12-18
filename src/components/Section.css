@@ -1,0 +1,23 @@
+.section {
+  margin-bottom: 3rem;
+}
+
+.section__title {
+  margin: 0 0 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+@media (min-width: 640px) {
+  .section {
+    margin-bottom: 4rem;
+  }
+
+  .section__title {
+    font-size: 2rem;
+  }
+}

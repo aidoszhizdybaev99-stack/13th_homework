@@ -6,6 +6,7 @@ export interface Car {
   model: string;
   year: number;
   price: number; // USD
+  isNew: boolean; // новое поступление в коллекцию
   mileageKm: number;
   powerHp: number;
   status: CarStatus;

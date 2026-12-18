@@ -6,6 +6,7 @@ const commons = (file: string) =>
 export const cars: Car[] = [
   {
     id: 1,
+    isNew: false,
     brand: "Mercedes-Benz",
     model: "300 SL Gullwing",
     year: 1955,
@@ -21,6 +22,7 @@ export const cars: Car[] = [
   },
   {
     id: 2,
+    isNew: false,
     brand: "Jaguar",
     model: "E-Type",
     year: 1964,
@@ -36,6 +38,7 @@ export const cars: Car[] = [
   },
   {
     id: 3,
+    isNew: false,
     brand: "Porsche",
     model: "356 A Speedster",
     year: 1957,
@@ -51,6 +54,7 @@ export const cars: Car[] = [
   },
   {
     id: 4,
+    isNew: false,
     brand: "Shelby",
     model: "GT500",
     year: 1967,
@@ -66,6 +70,7 @@ export const cars: Car[] = [
   },
   {
     id: 5,
+    isNew: true,
     brand: "Plymouth",
     model: "Hemi 'Cuda",
     year: 1970,
@@ -81,6 +86,7 @@ export const cars: Car[] = [
   },
   {
     id: 6,
+    isNew: true,
     brand: "Citroën",
     model: "DS 21",
     year: 1968,
@@ -98,6 +104,7 @@ export const cars: Car[] = [
   },
   {
     id: 7,
+    isNew: false,
     brand: "Alfa Romeo",
     model: "Giulia Sprint GTA",
     year: 1966,

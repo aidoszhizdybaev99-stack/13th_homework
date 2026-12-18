@@ -41,9 +41,9 @@ export default function CarCard({
       </div>
 
       <div className="card__info">
-        <h2 className="card__title">
+        <h3 className="card__title">
           {car.brand} {car.model}
-        </h2>
+        </h3>
         <p className="card__price">{priceFormat.format(car.price)}</p>
       </div>
       <p className="card__meta">
