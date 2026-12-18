@@ -26,32 +26,6 @@ body {
 
 /* ---------- mobile first ---------- */
 
-.header {
-  position: sticky;
-  top: 0;
-  z-index: 5;
-  background: rgba(20, 17, 15, 0.9);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--line);
-}
-
-.header__inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.75rem 1.25rem;
-  max-width: 1280px;
-  margin: 0 auto;
-}
-
-.logo {
-  margin: 0;
-  font-size: 1.75rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--accent);
-}
-
 .catalog {
   padding: 1rem 1.25rem 2rem;
   max-width: 1280px;
@@ -172,7 +146,6 @@ body {
 
 /* ---------- планшет ---------- */
 @media (min-width: 640px) {
-  .header__inner,
   .catalog,
   .footer {
     padding-left: 2rem;
@@ -198,10 +171,6 @@ body {
 
 /* ---------- десктоп ---------- */
 @media (min-width: 1024px) {
-  .logo {
-    font-size: 2.25rem;
-  }
-
   .grid {
     grid-template-columns: repeat(3, 1fr);
   }
