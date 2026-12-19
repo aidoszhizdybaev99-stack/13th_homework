@@ -5,17 +5,22 @@ import Header from "./components/Header";
 import HoursPage from "./components/HoursPage";
 import { cars } from "./data/cars";
 import { useCart } from "./hooks/useCart";
+import { useStock } from "./hooks/useStock";
 import { usePath } from "./lib/router";
 import "./App.css";
 
-const availableIds = cars.filter((c) => c.status === "available").map((c) => c.id);
+const allIds = cars.map((c) => c.id);
 
 export default function App() {
   const path = usePath();
   const [cartOpen, setCartOpen] = useState(false);
-  const cart = useCart(availableIds);
+  const cart = useCart(allIds);
+  const stock = useStock();
 
-  const cartCars = cars.filter((car) => cart.ids.includes(car.id));
+  // Зарезервированные и проданные на складе машины из корзины пропадают
+  const cartCars = stock.filter(
+    (car) => car.status === "available" && cart.ids.includes(car.id),
+  );
   const openCart = () => setCartOpen(true);
 
   return (
@@ -25,7 +30,7 @@ export default function App() {
       {path === "/hours" ? (
         <HoursPage />
       ) : (
-        <CatalogPage cartIds={cart.ids} onAdd={cart.add} onOpenCart={openCart} />
+        <CatalogPage cars={stock} cartIds={cart.ids} onAdd={cart.add} onOpenCart={openCart} />
       )}
 
       <CartDrawer

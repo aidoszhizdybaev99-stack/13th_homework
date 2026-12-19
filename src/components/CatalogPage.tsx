@@ -14,11 +14,6 @@ const brands = [...new Set(cars.map((car) => car.brand))];
 /** Порог раздела «Дороже …», USD */
 const EXPENSIVE_FROM = 500_000;
 
-const newCars = cars.filter((car) => car.isNew);
-const expensiveCars = cars
-  .filter((car) => car.price > EXPENSIVE_FROM)
-  .sort((a, b) => b.price - a.price);
-
 const sorters: Record<SortKey, ((a: Car, b: Car) => number) | null> = {
   default: null,
   "price-desc": (a, b) => b.price - a.price,
@@ -28,12 +23,15 @@ const sorters: Record<SortKey, ((a: Car, b: Car) => number) | null> = {
 };
 
 interface CatalogPageProps {
+  /** Каталог с актуальными статусами склада */
+  cars: Car[];
   cartIds: number[];
   onAdd: (id: number) => void;
   onOpenCart: () => void;
 }
 
 export default function CatalogPage({
+  cars: stock,
   cartIds,
   onAdd,
   onOpenCart,
@@ -41,7 +39,11 @@ export default function CatalogPage({
   const [brand, setBrand] = useState<string | null>(null);
   const [sort, setSort] = useState<SortKey>("default");
 
-  const filtered = brand ? cars.filter((car) => car.brand === brand) : cars;
+  const newCars = stock.filter((car) => car.isNew);
+  const expensiveCars = stock
+    .filter((car) => car.price > EXPENSIVE_FROM)
+    .sort((a, b) => b.price - a.price);
+  const filtered = brand ? stock.filter((car) => car.brand === brand) : stock;
   const compare = sorters[sort];
   const visibleCars = compare ? [...filtered].sort(compare) : filtered;
 
